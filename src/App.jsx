@@ -11,6 +11,7 @@ import { DashboardHome } from './components/dashboard/DashboardHome';
 import { SubModulePlaceholder } from './components/dashboard/SubModulePlaceholder';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { RobotManager } from './components/robotManager/RobotManager';
+import { SimulationPage } from './components/simulation/SimulationPage';
 
 export function App() {
   return (
@@ -51,12 +52,7 @@ export function App() {
           />
           <Route
             path="simulation"
-            element={
-              <SubModulePlaceholder
-                title="Simulation Engine"
-                description="NVIDIA Isaac Sim & Gazebo physics simulation environment control matrix."
-              />
-            }
+            element={<SimulationPage />}
           />
           <Route
             path="vision"
