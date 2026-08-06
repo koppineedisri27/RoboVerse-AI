@@ -14,6 +14,7 @@ import { RobotManager } from './components/robotManager/RobotManager';
 import { SimulationPage } from './components/simulation/SimulationPage';
 import { VisionPage } from './components/vision/VisionPage';
 import { MissionDashboard } from './components/missions/MissionDashboard';
+import { CommunicationCenter } from './components/communication/CommunicationCenter';
 
 export function App() {
   return (
@@ -66,12 +67,7 @@ export function App() {
           />
           <Route
             path="analytics"
-            element={
-              <SubModulePlaceholder
-                title="Telemetry Analytics"
-                description="Historical fleet analytics, motor thermal trends, battery life cycles, and network latency."
-              />
-            }
+            element={<CommunicationCenter />}
           />
           <Route
             path="settings"
