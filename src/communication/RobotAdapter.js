@@ -75,3 +75,5 @@ export class RobotAdapter {
     this._emit('error', entry);
   }
 }
+
+export default RobotAdapter;

@@ -11,7 +11,13 @@ import {
   LogOut,
   ChevronLeft, 
   ChevronRight,
-  Zap
+  Zap,
+  Radio,
+  Layers,
+  Cloud,
+  Terminal,
+  BookOpen,
+  Activity
 } from 'lucide-react';
 import { auth } from '../../firebase';
 import { signOut } from 'firebase/auth';
@@ -23,10 +29,16 @@ export const Sidebar = ({ collapsed, setCollapsed }) => {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { id: 'robots', label: 'Robot Manager', path: '/robots', icon: Bot },
-    { id: 'simulation', label: 'Simulation', path: '/simulation', icon: Cpu },
+    { id: 'ros2', label: 'ROS2 Bridge', path: '/ros2', icon: Radio },
+    { id: 'fleet', label: 'Fleet Control', path: '/fleet', icon: Layers },
+    { id: 'simulation', label: '3D Simulation', path: '/simulation', icon: Cpu },
     { id: 'vision', label: 'AI Vision', path: '/vision', icon: Eye },
     { id: 'missions', label: 'Missions', path: '/missions', icon: Route },
+    { id: 'cloud', label: 'Cloud & OTA', path: '/cloud', icon: Cloud },
     { id: 'analytics', label: 'Analytics', path: '/analytics', icon: BarChart3 },
+    { id: 'performance', label: 'Performance', path: '/performance', icon: Activity },
+    { id: 'devtools', label: 'DevTools', path: '/devtools', icon: Terminal },
+    { id: 'docs', label: 'Documentation', path: '/docs', icon: BookOpen },
     { id: 'settings', label: 'Settings', path: '/settings', icon: Settings },
   ];
 

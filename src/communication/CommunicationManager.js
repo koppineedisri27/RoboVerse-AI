@@ -16,6 +16,9 @@ import { RaspberryPiAdapter } from './RaspberryPiAdapter';
 import { MQTTAdapter } from './MQTTAdapter';
 import { WebSocketAdapter } from './WebSocketAdapter';
 import { RESTAdapter } from './RESTAdapter';
+import SerialAdapter from './SerialAdapter';
+import BluetoothAdapter from './BluetoothAdapter';
+import CANBusAdapter from './CANBusAdapter';
 import { telemetryManager } from './TelemetryManager';
 
 const MAX_RETRY_ATTEMPTS = 3;
@@ -40,6 +43,9 @@ class CommunicationManager {
     const config = { ip: ipAddress };
 
     const p = (protocol || '').toLowerCase();
+    if (p.includes('serial') || p.includes('uart') || p.includes('usb')) return new SerialAdapter(config);
+    if (p.includes('bluetooth') || p.includes('ble')) return new BluetoothAdapter(config);
+    if (p.includes('can') || p.includes('socketcan')) return new CANBusAdapter(config);
     if (p.includes('ros2') || p.includes('websocket')) {
       if (p.includes('ros2')) {
         const distKey = rosVersion?.toUpperCase().includes('HUMBLE') ? 'HUMBLE' :

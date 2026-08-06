@@ -30,6 +30,8 @@ import { MapManager } from './MapManager';
 import { NavigationManager } from './NavigationManager';
 import { PerformanceMonitor } from './PerformanceMonitor';
 import { CloudInterface } from './CloudInterface';
+import { ROSDiscoveryManager } from './ROSDiscoveryManager';
+import { NodeLifecycleManager } from './NodeLifecycleManager';
 import { ConnectionStates } from '../constants/connectionStates';
 import { Logger } from './Logger';
 import { ErrorHandler } from './ErrorHandler';
@@ -63,6 +65,8 @@ export class ROSConnectionManager {
     this.topicManager   = new TopicManager(this.bridge);
     this.serviceManager = new ServiceManager(this.bridge);
     this.actionManager  = new ActionManager(this.bridge);
+    this.discovery      = new ROSDiscoveryManager(this.bridge, this.serviceManager);
+    this.lifecycle      = new NodeLifecycleManager(this.serviceManager);
     this.tfManager      = new TFManager(this.topicManager);
     this.registry       = new MultiRobotRegistry();
     this.pluginSystem   = new PluginSystem();
@@ -134,6 +138,7 @@ export class ROSConnectionManager {
       await this.versionResolver.resolve();
       this.diagnostics.start();
       this.performance.start();
+      this.discovery.startDiscovery();
       this.security.startSessionMonitor();
       this.eventLogger.log('Connection', { status: 'connected', url: this.bridge.url });
       log.info('✅ Fully connected and all subsystems started');
@@ -153,6 +158,7 @@ export class ROSConnectionManager {
     this.connectionState = ConnectionStates.DISCONNECTED;
     this.diagnostics.stop();
     this.performance.stop();
+    this.discovery.stopDiscovery();
     this.security.stopSessionMonitor();
     this.eventLogger.log('Connection', { status: 'disconnected' });
     log.info('Disconnected');

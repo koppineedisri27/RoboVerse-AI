@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { getRobotById, deleteRobot } from '../../services/robotService';
 import { RobotControlPanel } from './RobotControlPanel';
+import { ElephantTrunkControl } from './ElephantTrunkControl';
 
 export const RobotDetail = () => {
   const { id } = useParams();
@@ -169,6 +170,13 @@ export const RobotDetail = () => {
           />
         </div>
       </div>
+
+      {/* Special Elephant Trunk Continuum Control Section */}
+      {(robot.robotType?.toLowerCase().includes('trunk') || robot.robotType?.toLowerCase().includes('elephant')) && (
+        <div className="mt-8">
+          <ElephantTrunkControl robotId={robot.id} namespace={`/${robot.robotName?.toLowerCase().replace(/\s+/g, '_')}`} />
+        </div>
+      )}
     </div>
   );
 };

@@ -18,6 +18,12 @@ import { CommunicationCenter } from './components/communication/CommunicationCen
 import { ROS2Provider } from './components/ros2/ROS2Context';
 
 const ROS2ControlCenter = React.lazy(() => import('./components/ros2/ROS2ControlCenter'));
+const FleetDashboard = React.lazy(() => import('./components/fleet/FleetDashboard').then(m => ({ default: m.FleetDashboard })));
+const CloudDashboard = React.lazy(() => import('./components/cloud/CloudDashboard').then(m => ({ default: m.CloudDashboard })));
+const PerformanceDashboard = React.lazy(() => import('./components/performance/PerformanceDashboard').then(m => ({ default: m.PerformanceDashboard })));
+const DevToolsDashboard = React.lazy(() => import('./components/devtools/DevToolsDashboard').then(m => ({ default: m.DevToolsDashboard })));
+const DocumentationHub = React.lazy(() => import('./components/docs/DocumentationHub').then(m => ({ default: m.DocumentationHub })));
+const SettingsPage = React.lazy(() => import('./components/settings/SettingsPage').then(m => ({ default: m.SettingsPage })));
 
 export function App() {
   return (
@@ -75,7 +81,7 @@ export function App() {
           <Route
             path="ros2"
             element={
-              <React.Suspense fallback={<div className="p-8 text-cyan-400">Loading ROS2 Control Center...</div>}>
+              <React.Suspense fallback={<div className="p-8 text-cyan-400 font-mono">Loading ROS2 Control Center...</div>}>
                 <ROS2Provider>
                   <ROS2ControlCenter />
                 </ROS2Provider>
@@ -83,12 +89,51 @@ export function App() {
             }
           />
           <Route
+            path="fleet"
+            element={
+              <React.Suspense fallback={<div className="p-8 text-cyan-400 font-mono">Loading Fleet Dashboard...</div>}>
+                <FleetDashboard />
+              </React.Suspense>
+            }
+          />
+          <Route
+            path="cloud"
+            element={
+              <React.Suspense fallback={<div className="p-8 text-cyan-400 font-mono">Loading Cloud Platform...</div>}>
+                <CloudDashboard />
+              </React.Suspense>
+            }
+          />
+          <Route
+            path="performance"
+            element={
+              <React.Suspense fallback={<div className="p-8 text-cyan-400 font-mono">Loading Performance Dashboard...</div>}>
+                <PerformanceDashboard />
+              </React.Suspense>
+            }
+          />
+          <Route
+            path="devtools"
+            element={
+              <React.Suspense fallback={<div className="p-8 text-cyan-400 font-mono">Loading Developer Tools...</div>}>
+                <DevToolsDashboard />
+              </React.Suspense>
+            }
+          />
+          <Route
+            path="docs"
+            element={
+              <React.Suspense fallback={<div className="p-8 text-cyan-400 font-mono">Loading Documentation Hub...</div>}>
+                <DocumentationHub />
+              </React.Suspense>
+            }
+          />
+          <Route
             path="settings"
             element={
-              <SubModulePlaceholder
-                title="System Settings"
-                description="Configure Firebase Firestore collections, ROS2 Domain IDs, and encryption protocols."
-              />
+              <React.Suspense fallback={<div className="p-8 text-cyan-400 font-mono">Loading Platform Settings...</div>}>
+                <SettingsPage />
+              </React.Suspense>
             }
           />
         </Route>
