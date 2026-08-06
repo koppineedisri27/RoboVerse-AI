@@ -12,6 +12,7 @@ import { SubModulePlaceholder } from './components/dashboard/SubModulePlaceholde
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { RobotManager } from './components/robotManager/RobotManager';
 import { SimulationPage } from './components/simulation/SimulationPage';
+import { VisionPage } from './components/vision/VisionPage';
 
 export function App() {
   return (
@@ -56,12 +57,7 @@ export function App() {
           />
           <Route
             path="vision"
-            element={
-              <SubModulePlaceholder
-                title="AI Vision Subsystem"
-                description="Real-time Object Detection, Point Cloud SLAM, and Neural Camera Feeds."
-              />
-            }
+            element={<VisionPage />}
           />
           <Route
             path="missions"
