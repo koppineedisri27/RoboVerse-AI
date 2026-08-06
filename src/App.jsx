@@ -15,6 +15,9 @@ import { SimulationPage } from './components/simulation/SimulationPage';
 import { VisionPage } from './components/vision/VisionPage';
 import { MissionDashboard } from './components/missions/MissionDashboard';
 import { CommunicationCenter } from './components/communication/CommunicationCenter';
+import { ROS2Provider } from './components/ros2/ROS2Context';
+
+const ROS2ControlCenter = React.lazy(() => import('./components/ros2/ROS2ControlCenter'));
 
 export function App() {
   return (
@@ -68,6 +71,16 @@ export function App() {
           <Route
             path="analytics"
             element={<CommunicationCenter />}
+          />
+          <Route
+            path="ros2"
+            element={
+              <React.Suspense fallback={<div className="p-8 text-cyan-400">Loading ROS2 Control Center...</div>}>
+                <ROS2Provider>
+                  <ROS2ControlCenter />
+                </ROS2Provider>
+              </React.Suspense>
+            }
           />
           <Route
             path="settings"
