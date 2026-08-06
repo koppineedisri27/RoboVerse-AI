@@ -10,6 +10,7 @@ import { DashboardLayout } from './components/dashboard/DashboardLayout';
 import { DashboardHome } from './components/dashboard/DashboardHome';
 import { SubModulePlaceholder } from './components/dashboard/SubModulePlaceholder';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { RobotManager } from './components/robotManager/RobotManager';
 
 export function App() {
   return (
@@ -45,13 +46,8 @@ export function App() {
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<DashboardHome />} />
           <Route
-            path="robots"
-            element={
-              <SubModulePlaceholder
-                title="Robot Manager"
-                description="Manage live robot hardware profiles, telemetry streaming nodes, and fleet connection states."
-              />
-            }
+            path="robots/*"
+            element={<RobotManager />}
           />
           <Route
             path="simulation"
