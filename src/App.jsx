@@ -13,6 +13,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { RobotManager } from './components/robotManager/RobotManager';
 import { SimulationPage } from './components/simulation/SimulationPage';
 import { VisionPage } from './components/vision/VisionPage';
+import { MissionDashboard } from './components/missions/MissionDashboard';
 
 export function App() {
   return (
@@ -61,12 +62,7 @@ export function App() {
           />
           <Route
             path="missions"
-            element={
-              <SubModulePlaceholder
-                title="Missions & Waypoints"
-                description="Autonomous navigation mission creation, waypoint execution, and trajectory optimization."
-              />
-            }
+            element={<MissionDashboard />}
           />
           <Route
             path="analytics"
