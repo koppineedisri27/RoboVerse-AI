@@ -18,6 +18,7 @@ import { CommunicationCenter } from './components/communication/CommunicationCen
 import { ROS2Provider } from './components/ros2/ROS2Context';
 
 const ROS2ControlCenter = React.lazy(() => import('./components/ros2/ROS2ControlCenter'));
+const RobotMarketplace = React.lazy(() => import('./components/marketplace/RobotMarketplace').then(m => ({ default: m.RobotMarketplace })));
 const FleetDashboard = React.lazy(() => import('./components/fleet/FleetDashboard').then(m => ({ default: m.FleetDashboard })));
 const CloudDashboard = React.lazy(() => import('./components/cloud/CloudDashboard').then(m => ({ default: m.CloudDashboard })));
 const PerformanceDashboard = React.lazy(() => import('./components/performance/PerformanceDashboard').then(m => ({ default: m.PerformanceDashboard })));
@@ -85,6 +86,14 @@ export function App() {
                 <ROS2Provider>
                   <ROS2ControlCenter />
                 </ROS2Provider>
+              </React.Suspense>
+            }
+          />
+          <Route
+            path="marketplace"
+            element={
+              <React.Suspense fallback={<div className="p-8 text-cyan-400 font-mono">Loading Marketplace...</div>}>
+                <RobotMarketplace />
               </React.Suspense>
             }
           />

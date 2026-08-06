@@ -17,7 +17,8 @@ import {
   Cloud,
   Terminal,
   BookOpen,
-  Activity
+  Activity,
+  ShoppingBag
 } from 'lucide-react';
 import { auth } from '../../firebase';
 import { signOut } from 'firebase/auth';
@@ -29,6 +30,7 @@ export const Sidebar = ({ collapsed, setCollapsed }) => {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { id: 'robots', label: 'Robot Manager', path: '/robots', icon: Bot },
+    { id: 'marketplace', label: 'Marketplace', path: '/marketplace', icon: ShoppingBag },
     { id: 'ros2', label: 'ROS2 Bridge', path: '/ros2', icon: Radio },
     { id: 'fleet', label: 'Fleet Control', path: '/fleet', icon: Layers },
     { id: 'simulation', label: '3D Simulation', path: '/simulation', icon: Cpu },

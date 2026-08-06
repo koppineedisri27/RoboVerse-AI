@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useROS2 } from './ROS2Context';
-import { Activity, Shield, Cpu, Wifi, AlertTriangle, Layers, Radio, Terminal } from 'lucide-react';
+import { Activity, Shield, Cpu, Layers, Radio, Terminal, AlertTriangle } from 'lucide-react';
+import { ROS2DiagnosticsPanel } from './ROS2DiagnosticsPanel';
+import { RosDistro } from '../../constants/rosDistro';
 
 export default function ROS2ControlCenter() {
   const { manager, status } = useROS2();
   const [robots, setRobots] = useState([]);
   const [activeTab, setActiveTab] = useState('overview');
+  const [selectedDistro, setSelectedDistro] = useState(status.distro || RosDistro.HUMBLE);
 
   useEffect(() => {
     const updateRobots = () => {
@@ -31,6 +34,14 @@ export default function ROS2ControlCenter() {
     }
   };
 
+  const handleDistroChange = (e) => {
+    const newDistro = e.target.value;
+    setSelectedDistro(newDistro);
+    if (manager.versionResolver) {
+      manager.versionResolver.distro = newDistro;
+    }
+  };
+
   return (
     <div className="p-6 text-white min-h-screen bg-slate-950/80 backdrop-blur-md">
       {/* Header */}
@@ -45,14 +56,24 @@ export default function ROS2ControlCenter() {
         </div>
 
         <div className="flex items-center gap-4">
+          {/* Distro Dropdown */}
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700">
+            <span className="text-xs text-slate-400 font-medium">Distro:</span>
+            <select
+              value={selectedDistro}
+              onChange={handleDistroChange}
+              className="bg-transparent text-xs text-cyan-400 font-semibold border-none outline-none cursor-pointer"
+            >
+              <option value={RosDistro.HUMBLE} className="bg-slate-900 text-slate-200">ROS 2 Humble</option>
+              <option value={RosDistro.IRON} className="bg-slate-900 text-slate-200">ROS 2 Iron</option>
+              <option value={RosDistro.JAZZY} className="bg-slate-900 text-slate-200">ROS 2 Jazzy</option>
+              <option value={RosDistro.ROLLING} className="bg-slate-900 text-slate-200">ROS 2 Rolling</option>
+            </select>
+          </div>
+
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700">
             <span className={`w-2.5 h-2.5 rounded-full ${status.connectionState === 'Connected' ? 'bg-emerald-400 animate-pulse' : 'bg-rose-500'}`} />
             <span className="text-xs font-semibold uppercase text-slate-300">{status.connectionState}</span>
-            {status.distro !== 'unknown' && (
-              <span className="text-[10px] bg-cyan-950 text-cyan-400 px-2 py-0.5 rounded border border-cyan-800/50">
-                ROS2 {status.distro}
-              </span>
-            )}
           </div>
 
           <button
@@ -174,12 +195,7 @@ export default function ROS2ControlCenter() {
       )}
 
       {activeTab === 'diagnostics' && (
-        <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-slate-300 mb-3">System Diagnostics & RBAC</h3>
-          <p className="text-xs text-slate-400">
-            Current Security Role: <span className="text-cyan-400 font-semibold">{manager.security.getCurrentRole()}</span>
-          </p>
-        </div>
+        <ROS2DiagnosticsPanel />
       )}
 
       {activeTab === 'performance' && (
@@ -194,3 +210,4 @@ export default function ROS2ControlCenter() {
     </div>
   );
 }
+

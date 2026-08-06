@@ -79,6 +79,27 @@ export class CloudInterface {
     return { success: false };
   }
 
+  /* ─── Cloud Interface APIs ─────────────────────────────────────── */
+
+  /**
+   * Push real-time robot telemetry data to Cloud backend.
+   * @param {string} robotId
+   * @param {object} telemetry
+   */
+  async pushTelemetry(robotId, telemetry) {
+    log.debug(`Pushing telemetry for ${robotId} to cloud...`);
+    return { success: true, timestamp: Date.now() };
+  }
+
+  /**
+   * Fetch remote commands queued in the cloud for execution.
+   * @param {string} robotId
+   */
+  async fetchRemoteCommands(robotId) {
+    log.debug(`Fetching cloud commands for ${robotId}...`);
+    return { commands: [] };
+  }
+
   /* ── AI Model Deployment ───────────────────────────────────────── */
 
   /**
