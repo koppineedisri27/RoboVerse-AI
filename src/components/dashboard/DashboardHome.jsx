@@ -25,10 +25,10 @@ export const DashboardHome = () => {
 
   // Default fallback robots if Firestore collection is initially empty
   const defaultRobots = [
-    { id: '1', robotName: 'ROBO-X1 (Spot Quadruped)', robotType: 'Quadruped', status: 'Online', battery: '94%', connection: '5G SA', operatingMode: 'Autonomous Navigation', lastActivity: 'Just now' },
-    { id: '2', robotName: 'TITAN-02 (Humanoid Biped)', robotType: 'Humanoid', status: 'Online', battery: '68%', connection: 'Wi-Fi 6E', operatingMode: 'Teleoperation', lastActivity: '2s ago' },
-    { id: '3', robotName: 'VALKYRIE-03 (6-DOF Arm)', robotType: 'Robotic Arm', status: 'Online', battery: '100%', connection: 'Ethernet', operatingMode: 'Precision Assembly', lastActivity: '5s ago' },
-    { id: '4', robotName: 'ARES-04 (AMR Rover)', robotType: 'Mobile Rover', status: 'Standby', battery: '42%', connection: '5G SA', operatingMode: 'Docked Charging', lastActivity: '12m ago' },
+    { id: 'robot-1', robotName: 'ROBO-X1 (Spot Quadruped)', robotType: 'MobileRobot', status: 'Online', battery: '94%', connection: '5G SA', operatingMode: 'Autonomous Navigation', lastActivity: 'Just now' },
+    { id: 'robot-2', robotName: 'TITAN-02 (UR5 Arm)', robotType: 'RoboticArm', status: 'Online', battery: '100%', connection: 'Ethernet', operatingMode: 'Precision Assembly', lastActivity: 'Just now' },
+    { id: 'robot-3', robotName: 'ELEPHANT-03 (Continuum Soft Robot)', robotType: 'ElephantTrunkRobot', status: 'Online', battery: '98%', connection: 'CAN Bus', operatingMode: 'Soft Manipulation', lastActivity: '2s ago' },
+    { id: 'robot-4', robotName: 'ARES-04 (TurtleBot3 AMR)', robotType: 'MobileRobot', status: 'Online', battery: '88%', connection: 'Wi-Fi 6E', operatingMode: 'Docked Patrol', lastActivity: '5s ago' },
   ];
 
   useEffect(() => {

@@ -4,7 +4,7 @@ import { EnvironmentControls } from './EnvironmentControls';
 import { CameraControls } from './CameraControls';
 import { RobotViewer } from './RobotViewer';
 
-export const Scene3D = ({ gridVisible, cameraControlsRef, modelUrl }) => {
+export const Scene3D = ({ gridVisible, cameraControlsRef, modelUrl, selectedRobotType = 'arm' }) => {
   return (
     <Canvas
       shadows
@@ -18,7 +18,7 @@ export const Scene3D = ({ gridVisible, cameraControlsRef, modelUrl }) => {
       {/* Center Axis Helper for orientation */}
       <axesHelper args={[2]} />
       
-      <RobotViewer modelUrl={modelUrl} />
+      <RobotViewer modelUrl={modelUrl} selectedRobotType={selectedRobotType} />
     </Canvas>
   );
 };

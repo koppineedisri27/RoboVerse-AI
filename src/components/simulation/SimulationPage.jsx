@@ -7,6 +7,7 @@ export const SimulationPage = () => {
   const [gridVisible, setGridVisible] = useState(true);
   const [isConnected, setIsConnected] = useState(false);
   const [modelUrl, setModelUrl] = useState(null);
+  const [selectedRobotType, setSelectedRobotType] = useState('arm');
   
   const cameraControlsRef = useRef(null);
 
@@ -33,6 +34,8 @@ export const SimulationPage = () => {
           gridVisible={gridVisible}
           onLoadModel={handleLoadModel}
           isConnected={isConnected}
+          selectedRobotType={selectedRobotType}
+          onSelectRobotType={setSelectedRobotType}
         />
         
         {/* The 3D Canvas */}
@@ -40,6 +43,7 @@ export const SimulationPage = () => {
           gridVisible={gridVisible} 
           cameraControlsRef={cameraControlsRef}
           modelUrl={modelUrl}
+          selectedRobotType={selectedRobotType}
         />
       </div>
 

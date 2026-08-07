@@ -1,7 +1,10 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Bot, Battery, Cpu, Activity, Wifi, ShieldAlert } from 'lucide-react';
 
 export const RobotStatusCard = ({ robot }) => {
+  const navigate = useNavigate();
+
   const getStatusBadge = (status) => {
     switch (status?.toLowerCase()) {
       case 'online':
@@ -18,8 +21,17 @@ export const RobotStatusCard = ({ robot }) => {
     }
   };
 
+  const handleClick = () => {
+    if (robot?.id) {
+      navigate(`/robots/${robot.id}`);
+    }
+  };
+
   return (
-    <div className="p-4 rounded-xl glass-panel border border-cyan-500/20 hover:border-cyan-400/50 transition-all duration-200 shadow-lg space-y-3">
+    <div 
+      onClick={handleClick}
+      className="p-4 rounded-xl glass-panel border border-cyan-500/20 hover:border-cyan-400/80 hover:shadow-cyan-500/20 transition-all duration-200 shadow-lg space-y-3 cursor-pointer group hover:-translate-y-1"
+    >
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">

@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { MarketplaceManager } from '../../marketplace/MarketplaceManager';
-import { ShoppingBag, Bot, Camera, Wrench, Globe, Search, Filter } from 'lucide-react';
+import { registerRobot } from '../../services/robotService';
+import { ShoppingBag, Bot, Camera, Wrench, Globe, Search, Filter, CheckCircle2 } from 'lucide-react';
 
 export function RobotMarketplace() {
+  const navigate = useNavigate();
   const [manager] = useState(() => new MarketplaceManager());
   const [activeTab, setActiveTab] = useState('robots');
   const [searchQuery, setSearchQuery] = useState('');
+  const [addedItems, setAddedItems] = useState({});
 
   const summary = manager.getSummary();
 
@@ -13,6 +17,28 @@ export function RobotMarketplace() {
   const sensors = manager.sensors.search(searchQuery);
   const effectors = manager.effectors.search(searchQuery);
   const environments = manager.environments.search(searchQuery);
+
+  const handleAddRobot = async (r) => {
+    try {
+      const newId = await registerRobot({
+        robotName: `${r.name}`,
+        robotType: r.type || 'CustomRobot',
+        protocol: 'ROS2 Bridge',
+        rosVersion: 'ROS2 Humble',
+        ipAddress: `192.168.1.${Math.floor(100 + Math.random() * 150)}`,
+        status: 'Online',
+        battery: '100%',
+        capabilities: r.capabilities || ['Navigation'],
+        sensors: r.defaultSensors?.join(', ') || 'Camera, LiDAR',
+      });
+      setAddedItems(prev => ({ ...prev, [r.id]: true }));
+      setTimeout(() => {
+        navigate(`/robots/${newId}`);
+      }, 500);
+    } catch (err) {
+      console.error("Deploy error:", err);
+    }
+  };
 
   return (
     <div className="p-6 bg-slate-950 text-white min-h-screen">
@@ -82,8 +108,21 @@ export function RobotMarketplace() {
                 <p className="text-xs text-slate-400 mb-4">{r.description}</p>
               </div>
 
-              <button className="w-full py-2 bg-cyan-600 hover:bg-cyan-500 font-semibold text-xs rounded-lg transition-colors">
-                Drag to Scene
+              <button 
+                onClick={() => handleAddRobot(r)}
+                className={`w-full py-2 font-semibold text-xs rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                  addedItems[r.id]
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-cyan-600 hover:bg-cyan-500 text-white'
+                }`}
+              >
+                {addedItems[r.id] ? (
+                  <>
+                    <CheckCircle2 className="w-4 h-4" /> Added to Fleet!
+                  </>
+                ) : (
+                  'Deploy to Fleet & Open'
+                )}
               </button>
             </div>
           ))}

@@ -80,16 +80,39 @@ const DEFAULT_FLEET_ROBOTS = [
 ];
 
 /**
- * Register a new robot in Firestore.
+ * Register a new robot in Firestore (with local memory fallback and 1s timeout guard).
  */
 export const registerRobot = async (robotData) => {
-  const docRef = await addDoc(collection(db, ROBOTS_COLLECTION), {
+  const generatedId = `robot-${Date.now()}`;
+  const record = {
+    id: generatedId,
     ...robotData,
-    status: 'Offline',
-    battery: '100%',
-    createdAt: serverTimestamp(),
-  });
-  return docRef.id;
+    status: robotData.status || 'Online',
+    battery: robotData.battery || '100%',
+    createdAt: new Date().toISOString(),
+  };
+
+  // Add to local fleet registry immediately
+  DEFAULT_FLEET_ROBOTS.unshift(record);
+
+  // Attempt Firestore write with 1 second timeout
+  try {
+    const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore timeout')), 1000));
+    const firestoreWrite = addDoc(collection(db, ROBOTS_COLLECTION), {
+      ...robotData,
+      status: robotData.status || 'Online',
+      battery: robotData.battery || '100%',
+      createdAt: serverTimestamp(),
+    });
+    const docRef = await Promise.race([firestoreWrite, timeout]);
+    if (docRef?.id) {
+      record.id = docRef.id;
+    }
+  } catch (err) {
+    console.warn("Firestore save notice (registered to local fleet registry):", err);
+  }
+
+  return record.id;
 };
 
 /**
